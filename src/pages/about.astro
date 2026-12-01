@@ -1,14 +1,82 @@
 ---
 import Base from '../layouts/Base.astro';
-import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Chips from '../components/Chips.astro';
+import Contact from '../components/Contact.astro';
+import { SITE } from '../config';
+import { EDUCATION, SKILLS } from '../data/profile';
 ---
 
-<Base title="About" description="Software engineer in Milwaukee building backend services, data pipelines and AI features.">
+<Base
+  title="About"
+  description="Arjun Reddy is a software engineer in Milwaukee with 4+ years building REST APIs, SQL data models, Azure data pipelines and AI tools. Experience, skills and education."
+>
   <header class="page-head">
     <p class="eyebrow">ABOUT</p>
     <h1>Hi, I'm Arjun.</h1>
+    <p class="lede">
+      I'm a software engineer in Milwaukee with 4+ years of full-time experience. At work I build REST APIs, SQL
+      Server data models and the Azure pipelines that feed reporting. On my own time I build AI tools that keep the
+      model honest. Mostly Python and SQL, with C#/.NET, Angular, Azure and Databricks alongside.
+    </p>
+    <div class="actions" style="margin-top:28px">
+      <a href={SITE.resume} class="btn btn-dark">Download resume</a>
+      <a href={`mailto:${SITE.email}`} class="btn">Email me</a>
+      <a href={SITE.linkedin} class="btn" rel="me">LinkedIn</a>
+      <a href={SITE.github} class="btn" rel="me">GitHub</a>
+    </div>
   </header>
-  <section class="section" aria-label="About Arjun">
-    <About heading={false} />
+
+  <section class="section about-grid" aria-labelledby="how-title">
+    <h2 id="how-title" class="section-title">How I work</h2>
+    <ul class="principles">
+      <li>
+        <strong>Small, shippable parts</strong>
+        <p>I break a complex problem into pieces I can ship and test, and own them from design through production support.</p>
+      </li>
+      <li>
+        <strong>Data that's right</strong>
+        <p>Schema and query work go alongside every feature, and numbers come from the database, not from a guess.</p>
+      </li>
+      <li>
+        <strong>Guardrails in code</strong>
+        <p>In my AI projects the model translates and the code enforces the rules: read-only connections, masking before the model sees data, rewrites reverted if they add claims.</p>
+      </li>
+      <li>
+        <strong>Written down for the next person</strong>
+        <p>I document APIs and deployment workflows so how a system works isn't held in one person's head.</p>
+      </li>
+    </ul>
   </section>
+
+  <section id="experience" class="section" aria-labelledby="experience-title">
+    <div class="section-head">
+      <h2 id="experience-title" class="section-title">Experience</h2>
+      <a href={SITE.resume}>Resume (PDF) →</a>
+    </div>
+    <Experience detailed />
+  </section>
+
+  <section id="skills" class="section about-grid" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="section-title">Skills</h2>
+    <dl class="skills">
+      {SKILLS.map((g) => (
+        <div>
+          <dt>{g.name}</dt>
+          <dd><Chips items={g.items} label={g.name} /></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section id="education" class="section about-grid" aria-labelledby="education-title">
+    <h2 id="education-title" class="section-title">Education</h2>
+    <div class="edu">
+      <h3>{EDUCATION.degree}</h3>
+      <p>{EDUCATION.school} · {EDUCATION.date}</p>
+      <Chips items={EDUCATION.coursework} label="Coursework" />
+    </div>
+  </section>
+
+  <Contact />
 </Base>

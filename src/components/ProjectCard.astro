@@ -1,5 +1,6 @@
 ---
 import Chips from './Chips.astro';
+import Flow from './Flow.astro';
 import { isLiveStatus, type Project } from '../lib/content';
 
 interface Props {
@@ -19,10 +20,11 @@ const href = `/projects/${project.id}/`;
   </div>
   <Heading><a href={href}>{d.title}</a></Heading>
   <p>{d.summary}</p>
+  <Flow steps={d.flow} compact />
   {d.stats && <p class="stats">{d.stats}</p>}
   <Chips items={d.tech} />
   <div class="project-links">
-    <a href={href} aria-label={`How ${d.title} works`}>How it works</a>
+    <a href={href} aria-label={`How ${d.title} works`}>How it works →</a>
     {d.demo && <a href={d.demo} aria-label={`Try ${d.title}`}>Try it</a>}
     {d.repo && <a href={d.repo} aria-label={`${d.title} code on GitHub`}>Code</a>}
   </div>

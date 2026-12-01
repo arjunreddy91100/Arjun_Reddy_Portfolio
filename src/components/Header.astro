@@ -17,7 +17,7 @@ const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href.
       {links.map((l) => (
         <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
-      <a href={SITE.resume} class="btn btn-dark">Resume</a>
     </div>
+    <a href={SITE.resume} class="btn btn-dark nav-cta">Resume</a>
   </nav>
 </header>

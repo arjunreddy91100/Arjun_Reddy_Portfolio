@@ -2,19 +2,37 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Chips from '../../components/Chips.astro';
+import Flow from '../../components/Flow.astro';
+import CtaCard from '../../components/CtaCard.astro';
+import { SITE } from '../../config';
 import { getProjects, isLiveStatus, type Project } from '../../lib/content';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
-  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, prev: projects[i - 1], next: projects[i + 1] },
+  }));
 }
 
-const { project } = Astro.props as { project: Project };
+const { project, prev, next } = Astro.props as { project: Project; prev?: Project; next?: Project };
 const { Content } = await render(project);
 const d = project.data;
+const url = new URL(`/projects/${project.id}/`, SITE.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: d.title,
+  description: d.summary,
+  url,
+  ...(d.repo && { codeRepository: d.repo }),
+  programmingLanguage: d.tech,
+  author: { '@id': `${SITE.url}/#person` },
+};
 ---
 
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.summary} jsonLd={jsonLd}>
   <article class="article">
     <header class="article-head">
       <a href="/projects/" class="back">← All projects</a>
@@ -33,8 +51,20 @@ const d = project.data;
         </div>
       )}
     </header>
+    <Flow steps={d.flow} />
     <div class="prose">
       <Content />
     </div>
+    {(prev || next) && (
+      <nav class="pager" aria-label="More projects">
+        {prev ? (
+          <a href={`/projects/${prev.id}/`}><span>← Previous project</span><strong>{prev.data.title}</strong></a>
+        ) : <span />}
+        {next && (
+          <a href={`/projects/${next.id}/`} class="next"><span>Next project →</span><strong>{next.data.title}</strong></a>
+        )}
+      </nav>
+    )}
+    <CtaCard />
   </article>
 </Base>

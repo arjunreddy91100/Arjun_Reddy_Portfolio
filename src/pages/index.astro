@@ -3,41 +3,55 @@ import Base from '../layouts/Base.astro';
 import Featured from '../components/Featured.astro';
 import PostList from '../components/PostList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Experience from '../components/Experience.astro';
+import Contact from '../components/Contact.astro';
 import Newsletter from '../components/Newsletter.astro';
-import About from '../components/About.astro';
+import { SITE } from '../config';
+import { EDUCATION, EXPERIENCE } from '../data/profile';
 import { getFeatured, getPosts, getProjects } from '../lib/content';
 
 const [featured, posts, projects] = await Promise.all([getFeatured(), getPosts(), getProjects()]);
 const HOME_POSTS = 3;
 const HOME_PROJECTS = 4;
+const current = EXPERIENCE.find((r) => r.end === 'Present');
 ---
 
 <Base>
   <section class="hero">
-    <p class="eyebrow">SOFTWARE ENGINEER · MILWAUKEE, WI</p>
+    {SITE.availability && (
+      <p class="availability"><span class="dot" aria-hidden="true"></span>{SITE.availability}</p>
+    )}
     <h1>I build data pipelines and AI tools you can trust.</h1>
     <p class="lede">
-      Projects, notes and lessons from building with Python, SQL, Azure and LLMs. Open to Data and AI Engineer roles.
+      I'm Arjun, a software engineer in Milwaukee with 4+ years of building REST APIs, SQL data models and Azure data
+      pipelines. On the side I build AI tools that stay honest: the database does the math, and code, not the prompt,
+      enforces the rules.
     </p>
+    <div class="actions hero-actions">
+      <a href="#projects" class="btn btn-dark">
+        See my work
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+      </a>
+      <a href={SITE.resume} class="btn">Download resume</a>
+      <a href={`mailto:${SITE.email}`} class="btn">Email me</a>
+    </div>
+    <dl class="hero-facts">
+      {current && <div><dt>Now</dt><dd>{current.title}, {current.company.replace(/ Inc$/, '')}</dd></div>}
+      <div><dt>Works with</dt><dd>Python · SQL · Azure · Databricks · C#/.NET</dd></div>
+      <div><dt>Education</dt><dd>M.S. IT, {EDUCATION.school.replace('University of Wisconsin–', 'UW–')}</dd></div>
+    </dl>
   </section>
 
   {featured && <Featured featured={featured} />}
 
-  {posts.length > 0 && (
-    <section id="writing" class="section" aria-labelledby="writing-title">
-      <div class="section-head">
-        <h2 id="writing-title" class="section-title">Writing</h2>
-        <a href="/writing/">View all<span class="visually-hidden"> posts</span></a>
-      </div>
-      <PostList posts={posts} limit={HOME_POSTS} />
-    </section>
-  )}
-
   {projects.length > 0 && (
     <section id="projects" class="section" aria-labelledby="projects-title">
       <div class="section-head">
-        <h2 id="projects-title" class="section-title">Projects</h2>
-        <a href="/projects/">View all<span class="visually-hidden"> projects</span></a>
+        <div>
+          <h2 id="projects-title" class="section-title">Projects</h2>
+          <p class="section-sub">Each one has a write-up of how it works, what broke and the code.</p>
+        </div>
+        <a href="/projects/">View all<span class="visually-hidden"> projects</span> →</a>
       </div>
       <div class="project-grid">
         {projects.slice(0, HOME_PROJECTS).map((p) => <ProjectCard project={p} />)}
@@ -45,9 +59,30 @@ const HOME_PROJECTS = 4;
     </section>
   )}
 
-  <Newsletter />
-
-  <section id="about" class="section" aria-labelledby="about-title">
-    <About />
+  <section id="experience" class="section" aria-labelledby="experience-title">
+    <div class="section-head">
+      <div>
+        <h2 id="experience-title" class="section-title">Experience</h2>
+        <p class="section-sub">Three roles and 4+ years of shipping production software.</p>
+      </div>
+      <a href="/about/#experience">Full details →</a>
+    </div>
+    <Experience />
   </section>
+
+  {posts.length > 0 && (
+    <section id="writing" class="section" aria-labelledby="writing-title">
+      <div class="section-head">
+        <div>
+          <h2 id="writing-title" class="section-title">Writing</h2>
+          <p class="section-sub">Notes on what I built, what broke and what I learned.</p>
+        </div>
+        <a href="/writing/">View all<span class="visually-hidden"> posts</span> →</a>
+      </div>
+      <PostList posts={posts} limit={HOME_POSTS} />
+    </section>
+  )}
+
+  <Contact />
+  <Newsletter />
 </Base>

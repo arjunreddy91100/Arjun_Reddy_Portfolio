@@ -1,20 +1,26 @@
 ---
 title: Daily News Summarization Agent
-status: Scheduled daily
+status: n8n workflow
 category: AI agent
-summary: Fetches top headlines from trusted sources, summarizes them with AI and posts a digest to Discord every morning at 10 AM.
-tech: [n8n, OpenAI, Discord]
+summary: An n8n workflow that fetches the day's top headlines, summarizes them with an LLM and posts a morning digest to a Discord channel, with no manual steps.
+stats: 4 steps · no database · any LLM works
+tech: [n8n, NewsAPI, OpenAI, Discord webhooks]
 repo: https://github.com/arjunreddy91100/Daily-News-Summarization-Agent-for-Discord
 order: 3
+flow:
+  - { label: "Schedule", note: "every morning", kind: code }
+  - { label: "Fetch headlines", note: "NewsAPI", kind: data }
+  - { label: "Summarize", note: "GPT-4.1 mini", kind: ai }
+  - { label: "Post digest", note: "Discord webhook", kind: user }
 ---
 
-An n8n workflow that delivers an AI-summarized news digest to a Discord channel every morning at 10 AM. It fetches the day's top headlines, summarizes them with an LLM and posts the result, with no manual steps.
+An n8n workflow that delivers an AI-summarized news digest to a Discord channel every morning. It fetches the day's top headlines, summarizes them with an LLM and posts the result, with no manual steps.
 
 ## How it works
 
-1. **Schedule Trigger** fires every day at 10 AM.
+1. **Schedule Trigger** fires once a day, just before 10 AM.
 2. **Fetch headlines** with an HTTP request to NewsAPI.
-3. **Summarize** all headlines with OpenAI GPT-4 (any LLM works) using a short morning-digest prompt.
+3. **Summarize** all headlines with OpenAI's GPT-4.1 mini (any chat model works) using a short morning-digest prompt.
 4. **Send to Discord** through a channel webhook.
 
 ## Design decisions
@@ -33,4 +39,4 @@ An n8n workflow that delivers an AI-summarized news digest to a Discord channel 
 
 ## Run your own
 
-Get a NewsAPI key, create a Discord webhook, paste both into the workflow nodes, run it once manually to check the channel, then switch it on.
+Get a NewsAPI key, create a Discord webhook, paste both into the workflow nodes (or better, into n8n credentials so they stay out of the exported file), run it once manually to check the channel, then switch it on.

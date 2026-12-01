@@ -7,6 +7,12 @@ stats: 6 job sources · resume import · application tracker
 tech: [Python, FastAPI, Ollama, REST APIs]
 repo: https://github.com/arjunreddy91100/TrueFit-local-honest-you-hit-send
 order: 2
+flow:
+  - { label: "Find jobs", note: "public job APIs only", kind: data }
+  - { label: "Tailor resume", note: "local model via Ollama", kind: ai }
+  - { label: "Honesty checks", note: "new claims are reverted", kind: code }
+  - { label: "Fit & gaps", note: "shown vs. listed vs. missing", kind: code }
+  - { label: "You apply", note: "it never submits for you", kind: user }
 ---
 
 TrueFit finds real US job postings, tailors **my own** resume to each one, writes a cover letter when asked, shows my gaps and tracks every application. It runs entirely on a laptop with a local model through Ollama. **It never applies for you:** you read the result, check it and submit it yourself.

@@ -1,0 +1,39 @@
+---
+// "How it works" diagram built from a project's `flow` frontmatter.
+// compact: a one-line strip of step labels for project cards.
+// full: numbered steps with notes and a color legend, for the project page.
+import type { Project } from '../lib/content';
+
+interface Props {
+  steps: Project['data']['flow'];
+  compact?: boolean;
+}
+const { steps, compact = false } = Astro.props;
+
+const LEGEND = { user: 'You', ai: 'AI model', code: 'Code', data: 'Data' } as const;
+const used = (Object.keys(LEGEND) as (keyof typeof LEGEND)[]).filter((k) => steps.some((s) => s.kind === k));
+---
+
+{steps.length > 0 && (compact ? (
+  <ol class="flow flow-compact" aria-label="How it works, step by step">
+    {steps.map((s) => <li class={`flow-step k-${s.kind}`}>{s.label}</li>)}
+  </ol>
+) : (
+  <figure class="flow-figure" aria-labelledby="flow-title">
+    <div class="flow-head">
+      <h2 id="flow-title">How it works</h2>
+      <ul class="flow-legend" aria-label="Legend">
+        {used.map((k) => <li class={`k-${k}`}>{LEGEND[k]}</li>)}
+      </ul>
+    </div>
+    <ol class="flow flow-full">
+      {steps.map((s, i) => (
+        <li class={`flow-step k-${s.kind}`}>
+          <span class="flow-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <strong>{s.label}</strong>
+          {s.note && <span class="flow-note">{s.note}</span>}
+        </li>
+      ))}
+    </ol>
+  </figure>
+))}

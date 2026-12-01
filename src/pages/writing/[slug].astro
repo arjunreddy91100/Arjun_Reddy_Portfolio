@@ -1,6 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import CtaCard from '../../components/CtaCard.astro';
+import { SITE } from '../../config';
 import { formatDate, getPosts, readTime, tagSlug, type Post } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -11,9 +13,20 @@ export async function getStaticPaths() {
 const { post } = Astro.props as { post: Post };
 const { Content } = await render(post);
 const d = post.data;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.summary,
+  datePublished: d.date.toISOString().slice(0, 10),
+  url: new URL(`/writing/${post.id}/`, SITE.url).href,
+  keywords: d.tags,
+  author: { '@id': `${SITE.url}/#person` },
+};
 ---
 
-<Base title={d.title} description={d.summary} type="article" publishedTime={d.date}>
+<Base title={d.title} description={d.summary} type="article" publishedTime={d.date} jsonLd={jsonLd}>
   <article class="article">
     <header class="article-head">
       <a href="/writing/" class="back">← All writing</a>
@@ -30,5 +43,6 @@ const d = post.data;
     <div class="prose">
       <Content />
     </div>
+    <CtaCard />
   </article>
 </Base>

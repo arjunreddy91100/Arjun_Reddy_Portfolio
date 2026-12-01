@@ -1,13 +1,25 @@
 # How to update arjunreddy.dev
 
-Everything on the site comes from Markdown files. You never edit HTML to add content.
+Everything on the site comes from Markdown files and two small settings files. You never edit HTML to add content.
 
 ```
 src/content/writing/    one .md file per post
 src/content/projects/   one .md file per project
-src/config.ts           links, email, tag list, newsletter settings
+src/data/profile.ts     experience, skills and education (homepage + /about)
+src/config.ts           links, email, "open to roles" pill, tag list, newsletter settings
 public/                 files served as-is (CNAME, resume PDF, images)
 ```
+
+## Update experience, skills or education
+
+Edit `src/data/profile.ts`. Each role has a one-line `summary` (homepage timeline) and `highlights`
+(the bullets on /about). Keep it in step with the resume PDF: if a line isn't on the resume, it
+shouldn't be on the site. The role with `end: 'Present'` shows as the current role.
+
+## The "open to roles" pill
+
+`SITE.availability` in `src/config.ts` is the green pill at the top of the homepage. Change the text,
+or set it to `''` to hide it once you've accepted an offer.
 
 The file name becomes the URL: `src/content/writing/my-post.md` → `arjunreddy.dev/writing/my-post/`.
 Use lowercase words joined by hyphens.
@@ -67,6 +79,21 @@ The write-up for /projects/my-project goes here: how it works, decisions, what b
 
 Add `draft: true` to hide a project while you work on it.
 
+### The "How it works" diagram
+
+Add a `flow` list to a project's frontmatter. It draws the numbered diagram at the top of the project
+page and a compact strip on the project card. Keep labels to 2–3 words, quote every value, and pick a
+`kind` for each step: `user` (a person), `ai` (a model), `code` (your logic) or `data` (a database or API).
+
+```yaml
+flow:
+  - { label: "Question", note: "plain English", kind: user }
+  - { label: "LLM writes SQL", note: "local model", kind: ai }
+  - { label: "SQLite counts", note: "read-only · every row", kind: data }
+```
+
+Quotes matter: a comma or `: ` inside an unquoted value breaks the build.
+
 ## Change the featured story
 
 The homepage story is the **first project with `featured: true`** (by `order`). If no project is
@@ -99,7 +126,8 @@ In `src/config.ts`, set `NEWSLETTER.action` to your provider's form URL:
 - Buttondown: `https://buttondown.com/api/emails/embed-subscribe/YOUR_USERNAME`
 - Substack: `https://YOUR_NAME.substack.com/api/v1/free`
 
-Until then the form shows a "launching soon" note and sends nothing.
+Until then the newsletter section and its nav link are hidden, so no one types an email into a form
+that goes nowhere. They appear on their own once `action` is set.
 
 ## Deploy
 

@@ -32,6 +32,17 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     order: z.number().default(100),
     draft: z.boolean().default(false),
+    // "How it works" diagram: the steps in order. Keep labels short (2–3 words); they also
+    // show on the project card. `kind` colors the step: ai, data, code or user.
+    flow: z
+      .array(
+        z.object({
+          label: z.string(),
+          note: z.string().optional(),
+          kind: z.enum(['ai', 'data', 'code', 'user']).default('code'),
+        }),
+      )
+      .default([]),
     // Used only when this project is the featured story on the homepage.
     headline: z.string().optional(),
     pitch: z.string().optional(),

@@ -14,8 +14,12 @@ interface Props {
 const { posts, limit = 0, syncUrl = false, headingLevel = 'h3' } = Astro.props;
 const Heading = headingLevel;
 
-const extraTags = [...new Set(posts.flatMap((p) => p.data.tags))].filter((t) => !WRITING_TAGS.includes(t));
-const tags = [...WRITING_TAGS, ...extraTags];
+// Only tags that have at least one post, and no filter row at all until there are
+// enough posts for filtering to be useful.
+const usedTags = new Set(posts.flatMap((p) => p.data.tags));
+const extraTags = [...usedTags].filter((t) => !WRITING_TAGS.includes(t));
+const tags = [...WRITING_TAGS.filter((t) => usedTags.has(t)), ...extraTags];
+const showFilters = posts.length >= 4 && tags.length > 1;
 
 function thumbTone(post: Post): number {
   const i = WRITING_TAGS.indexOf(post.data.tags[0] ?? '');
@@ -24,12 +28,14 @@ function thumbTone(post: Post): number {
 ---
 
 <div class="post-list" data-limit={limit} data-sync-url={syncUrl ? 'true' : undefined}>
-  <div class="filters" role="group" aria-label="Filter posts by tag" hidden>
-    <button type="button" class="pill" data-tag="" aria-pressed="true">All</button>
-    {tags.map((t) => (
-      <button type="button" class="pill" data-tag={tagSlug(t)} aria-pressed="false">{t}</button>
-    ))}
-  </div>
+  {showFilters && (
+    <div class="filters" role="group" aria-label="Filter posts by tag" hidden>
+      <button type="button" class="pill" data-tag="" aria-pressed="true">All</button>
+      {tags.map((t) => (
+        <button type="button" class="pill" data-tag={tagSlug(t)} aria-pressed="false">{t}</button>
+      ))}
+    </div>
+  )}
   <div class="post-grid">
     {posts.map((post, i) => (
       <a
@@ -41,6 +47,7 @@ function thumbTone(post: Post): number {
         <div class={`thumb thumb-${thumbTone(post)}`} aria-hidden="true">{post.data.thumb ?? post.data.tags[0] ?? 'Note'}</div>
         {post.data.tags[0] && <span class="post-tag">{post.data.tags[0]}</span>}
         <Heading class="card-title">{post.data.title}</Heading>
+        <p class="summary">{post.data.summary}</p>
         <span class="meta">
           <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time> · {readTime(post)} min read
         </span>
@@ -52,7 +59,8 @@ function thumbTone(post: Post): number {
 
 <script>
   for (const list of document.querySelectorAll<HTMLElement>('.post-list')) {
-    const filters = list.querySelector<HTMLElement>('.filters')!;
+    const filters = list.querySelector<HTMLElement>('.filters');
+    if (!filters) continue;
     const pills = [...list.querySelectorAll<HTMLButtonElement>('.pill')];
     const cards = [...list.querySelectorAll<HTMLElement>('.post-card')];
     const empty = list.querySelector<HTMLElement>('.empty')!;

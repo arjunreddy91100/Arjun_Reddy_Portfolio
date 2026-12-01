@@ -3,13 +3,20 @@ import { SITE } from '../config';
 import { getNav } from '../lib/nav';
 
 const links = await getNav();
+const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span>© 2026 {SITE.name} · {SITE.domain}</span>
+    <span>© {year} {SITE.name} · {SITE.location}</span>
     <nav aria-label="Footer">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <nav aria-label="Elsewhere">
+      <a href={SITE.linkedin} rel="me">LinkedIn</a>
+      <a href={SITE.github} rel="me">GitHub</a>
+      <a href={`mailto:${SITE.email}`}>Email</a>
+      <a href="/rss.xml">RSS</a>
     </nav>
   </div>
 </footer>

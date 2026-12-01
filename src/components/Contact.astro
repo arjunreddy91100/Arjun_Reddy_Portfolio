@@ -1,0 +1,38 @@
+---
+import { SITE } from '../config';
+---
+
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div>
+    <p class="eyebrow">CONTACT</p>
+    <h2 id="contact-title">Hiring for a Data or AI Engineer?</h2>
+    <p>
+      I'm open to full-time Software, Data and AI Engineer roles. Email is the fastest way to reach me, and my resume
+      has the full story.
+    </p>
+  </div>
+  <div class="contact-actions">
+    <div class="actions">
+      <a class="btn btn-light" href={`mailto:${SITE.email}`}>Email me</a>
+      <button type="button" class="btn copy-email" data-email={SITE.email}>Copy email</button>
+      <a class="btn" href={SITE.linkedin} rel="me">LinkedIn</a>
+      <a class="btn" href={SITE.resume}>Resume (PDF)</a>
+    </div>
+    <p class="contact-email">{SITE.email}</p>
+  </div>
+</section>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.copy-email')) {
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.email ?? '');
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+      setTimeout(() => (button.textContent = label), 2000);
+    });
+  }
+</script>

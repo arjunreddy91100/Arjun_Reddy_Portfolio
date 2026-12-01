@@ -8,6 +8,12 @@ tech: [Python, SQL, SQLite, Ollama, Qwen 2.5 Coder]
 repo: https://github.com/arjunreddy91100/bank-text-to-sql-bot
 featured: true
 order: 1
+flow:
+  - { label: "Question", note: "plain English", kind: user }
+  - { label: "LLM writes SQL", note: "qwen2.5-coder:7b on Ollama", kind: ai }
+  - { label: "SQLite counts", note: "read-only · every row", kind: data }
+  - { label: "Mask private fields", note: "names, emails, accounts", kind: code }
+  - { label: "LLM phrases answer", note: "uses the database's number", kind: ai }
 headline: A bank chatbot that writes the SQL, never the numbers
 pitch: Plain-English questions over 41,188 customer records, answered by a local LLM that only translates. The database does every count, private fields are masked before the model sees them, and nothing leaves the machine.
 terminal:

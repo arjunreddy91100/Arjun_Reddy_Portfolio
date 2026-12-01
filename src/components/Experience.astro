@@ -1,0 +1,37 @@
+---
+// Work history from src/data/profile.ts.
+// The homepage shows one line per role; /about adds the highlights.
+import Chips from './Chips.astro';
+import { EXPERIENCE } from '../data/profile';
+
+interface Props {
+  detailed?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { detailed = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<ol class="timeline">
+  {EXPERIENCE.map((r) => (
+    <li class="role">
+      <div class="role-when">
+        <span class="when">{r.start} – {r.end}</span>
+        <span>{r.location}</span>
+        {r.end === 'Present' && <span class="role-now">Current role</span>}
+      </div>
+      <div class="role-body">
+        <Heading class="role-title">
+          {r.title}{' '}<span class="role-at">· {r.company}</span>
+        </Heading>
+        <p>{r.summary}</p>
+        {detailed && (
+          <ul class="role-points">
+            {r.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+        )}
+        <Chips items={r.tags} label={`Tools used at ${r.company}`} />
+      </div>
+    </li>
+  ))}
+</ol>

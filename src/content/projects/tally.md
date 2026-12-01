@@ -8,6 +8,12 @@ tech: [JavaScript, Playwright, GitHub Pages]
 repo: https://github.com/arjunreddy91100/Tally-App
 demo: https://arjunreddy91100.github.io/Tally-App/
 order: 4
+flow:
+  - { label: "Quick add", note: "“Tacos 45 with Alex and Sam”", kind: user }
+  - { label: "Split", note: "equal, exact, % or shares", kind: code }
+  - { label: "Balances", note: "who owes whom", kind: data }
+  - { label: "Settle up", note: "fewest payments", kind: code }
+  - { label: "Pay links", note: "UPI, Venmo, PayPal", kind: user }
 ---
 
 ![Tally's group overview](/assets/projects/tally.jpg)
