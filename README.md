@@ -13,15 +13,14 @@ you can trust.
 
 | Section | What it holds | URL |
 | --- | --- | --- |
-| **Home** | Intro, the featured project, latest writing, projects, newsletter and about | [/](https://www.arjunreddy.dev/) |
-| **Writing** | Posts on data engineering, AI, backend work and career, filterable by tag | [/writing](https://www.arjunreddy.dev/writing/) |
-| **Projects** | Every project, each with a write-up of how it works, what broke, and the code | [/projects](https://www.arjunreddy.dev/projects/) |
-| **Newsletter** | The Build Log: what I'm building, what broke and what I learned | [/#newsletter](https://www.arjunreddy.dev/#newsletter) |
-| **About** | Background, current role, education and contact links | [/about](https://www.arjunreddy.dev/about/) |
+| **Home** | Intro, the featured project, projects, experience, latest writing and contact | [/](https://www.arjunreddy.dev/) |
+| **Projects** | Every project, each with a "How it works" diagram, a write-up of what broke, and the code | [/projects](https://www.arjunreddy.dev/projects/) |
+| **Writing** | Posts on data engineering, AI, backend work and career | [/writing](https://www.arjunreddy.dev/writing/) |
+| **About** | How I work, experience, skills and education | [/about](https://www.arjunreddy.dev/about/) |
 | **Resume** | The latest PDF, always at the same URL | [/assets/Arjun_Reddy_Resume.pdf](https://www.arjunreddy.dev/assets/Arjun_Reddy_Resume.pdf) |
 | **RSS** | Feed of every published post | [/rss.xml](https://www.arjunreddy.dev/rss.xml) |
 
-The Writing section appears on its own once the first post is published.
+A newsletter section (The Build Log) is built in and stays hidden until a provider is set in `src/config.ts`.
 
 ## Projects
 
@@ -29,7 +28,7 @@ The Writing section appears on its own once the first post is published.
 | --- | --- | --- | --- |
 | **Bank Text-to-SQL Bot** (featured) | Plain-English questions over a 41,188-customer bank database. A local LLM writes the SQL and the database does every count, so numbers are never hallucinated. Private fields are masked before they reach the model; queries are read-only; it runs fully offline. | Python, SQL, SQLite, Ollama, Qwen 2.5 Coder | [Write-up](https://www.arjunreddy.dev/projects/bank-text-to-sql-bot/) · [Code](https://github.com/arjunreddy91100/bank-text-to-sql-bot) |
 | **TrueFit** | Finds real US job postings, tailors my own resume to each one and shows the gaps. Honesty rules are enforced in code, and it never applies for me. | Python, FastAPI, Ollama, REST APIs | [Write-up](https://www.arjunreddy.dev/projects/truefit/) · [Code](https://github.com/arjunreddy91100/TrueFit-local-honest-you-hit-send) |
-| **Daily News Summarization Agent** | Fetches top headlines, summarizes them with AI and posts a digest to Discord every morning at 10 AM. | n8n, OpenAI, Discord | [Write-up](https://www.arjunreddy.dev/projects/daily-news-agent/) · [Code](https://github.com/arjunreddy91100/Daily-News-Summarization-Agent-for-Discord) |
+| **Daily News Summarization Agent** | An n8n workflow that fetches top headlines, summarizes them with an LLM and posts a morning digest to Discord. | n8n, NewsAPI, OpenAI, Discord | [Write-up](https://www.arjunreddy.dev/projects/daily-news-agent/) · [Code](https://github.com/arjunreddy91100/Daily-News-Summarization-Agent-for-Discord) |
 | **Tally** | A shared-expense web app for trips and flatmates, covered by 32 end-to-end tests. | JavaScript, Playwright, GitHub Pages | [Write-up](https://www.arjunreddy.dev/projects/tally/) · [Live](https://arjunreddy91100.github.io/Tally-App/) · [Code](https://github.com/arjunreddy91100/Tally-App) |
 
 ## About me
@@ -50,10 +49,13 @@ Databricks alongside.
 - **[Astro](https://astro.build)**, static output only: no server, no database, no third-party trackers.
 - **Content collections:** every post and project is a Markdown file with checked frontmatter, so adding
   content never means editing HTML.
-- **SEO built in:** per-page title, description, canonical URL, Open Graph and Twitter tags, a sitemap,
-  `robots.txt` and an RSS feed.
-- **Design:** Geist and Geist Mono, one accent blue, a 1200px content width and 16px rounded cards. Every
-  layout stacks to one column on phones, and text meets 4.5:1 contrast.
+- **SEO built in:** per-page title, description, canonical URL, Open Graph and Twitter tags, schema.org
+  data (Person, WebSite, BlogPosting, SoftwareSourceCode), a sitemap, `robots.txt` and an RSS feed.
+- **Share images:** every project and post has its own 1200×630 preview image for LinkedIn and Slack,
+  made by `scripts/make-og.py`.
+- **Design:** Geist and Geist Mono, one accent blue, a 1200px content width and 16px rounded cards. Light
+  and dark themes follow the visitor's system setting, every layout stacks to one column on phones, and
+  text meets 4.5:1 contrast.
 - **Hosting:** GitHub Pages at the custom domain `www.arjunreddy.dev` (`arjunreddy.dev` redirects there),
   deployed by GitHub Actions on every push to `main`.
 
@@ -76,13 +78,15 @@ public/
   CNAME                        Custom domain: www.arjunreddy.dev
   assets/Arjun_Reddy_Resume.pdf
   assets/projects/             Project images
-  og.png                       Social preview image
+  og.png, og/                  Share images (made by scripts/make-og.py)
+scripts/make-og.py             Generates the share images
 src/
-  config.ts                    Links, email, tag list, newsletter settings
+  config.ts                    Links, email, availability, tag list, newsletter settings
+  data/profile.ts              Experience, skills and education
   content.config.ts            Frontmatter schema for posts and projects
   content/writing/*.md         Posts
   content/projects/*.md        Projects
-  components/                  Header, featured story, cards, newsletter, about
+  components/                  Header, featured story, cards, flow diagram, experience, contact
   layouts/Base.astro           Page shell and SEO tags
   pages/                       Routes: home, writing, projects, about, rss.xml, 404
   styles/global.css            Design tokens and styles

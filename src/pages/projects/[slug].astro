@@ -5,7 +5,7 @@ import Chips from '../../components/Chips.astro';
 import Flow from '../../components/Flow.astro';
 import CtaCard from '../../components/CtaCard.astro';
 import { SITE } from '../../config';
-import { getProjects, isLiveStatus, type Project } from '../../lib/content';
+import { getProjects, isLiveStatus, shareImage, type Project } from '../../lib/content';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -32,7 +32,7 @@ const jsonLd = {
 };
 ---
 
-<Base title={d.title} description={d.summary} jsonLd={jsonLd}>
+<Base title={d.title} description={d.summary} image={shareImage('projects', project.id)} jsonLd={jsonLd}>
   <article class="article">
     <header class="article-head">
       <a href="/projects/" class="back">← All projects</a>

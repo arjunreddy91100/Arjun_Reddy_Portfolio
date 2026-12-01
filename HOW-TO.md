@@ -114,6 +114,18 @@ terminal:                     # the dark panel; leave out to show the project ti
   check: counted by the database, not the model
 ```
 
+## Share images (LinkedIn and Slack previews)
+
+Each project and post has its own preview image in `public/og/`. After adding or renaming a project or
+post, or changing its title, run this once from the repo root and commit the PNGs it writes:
+
+```bash
+python scripts/make-og.py      # needs: pip install pillow pyyaml
+```
+
+A page without its own image uses `public/og.png`, so forgetting this never breaks anything. To check
+how a link will look on LinkedIn after deploying, paste it into https://www.linkedin.com/post-inspector/.
+
 ## Update the resume
 
 Replace `public/assets/Arjun_Reddy_Resume.pdf` with a file of the same name. The URL stays

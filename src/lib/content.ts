@@ -1,7 +1,18 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'writing'>;
 export type Project = CollectionEntry<'projects'>;
+
+/**
+ * The page's own share image from `python scripts/make-og.py`, if it has been made.
+ * Undefined falls back to the site-wide /og.png.
+ */
+export function shareImage(kind: 'projects' | 'writing', id: string): string | undefined {
+  const path = `/og/${kind}/${id}.png`;
+  return existsSync(join(process.cwd(), 'public', path)) ? path : undefined;
+}
 
 const WORDS_PER_MINUTE = 225;
 

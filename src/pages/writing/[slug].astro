@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CtaCard from '../../components/CtaCard.astro';
 import { SITE } from '../../config';
-import { formatDate, getPosts, readTime, tagSlug, type Post } from '../../lib/content';
+import { formatDate, getPosts, readTime, shareImage, tagSlug, type Post } from '../../lib/content';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -26,7 +26,14 @@ const jsonLd = {
 };
 ---
 
-<Base title={d.title} description={d.summary} type="article" publishedTime={d.date} jsonLd={jsonLd}>
+<Base
+  title={d.title}
+  description={d.summary}
+  type="article"
+  publishedTime={d.date}
+  image={shareImage('writing', post.id)}
+  jsonLd={jsonLd}
+>
   <article class="article">
     <header class="article-head">
       <a href="/writing/" class="back">← All writing</a>
